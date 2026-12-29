@@ -1,0 +1,107 @@
+# AXIOMIES — MVP Scope
+
+**Status:** Phase 0 draft for owner review  
+**Date:** 2026-12-29  
+**Related:** [PROJECT_CHARTER.md](PROJECT_CHARTER.md), [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md), [USER_WORKFLOWS.md](USER_WORKFLOWS.md), [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md)
+
+## 1. MVP statement
+
+For a student in Indonesia who has an exam and their own study materials, AXIOMIES turns those materials into explanations, practice questions, a study plan, and a progress list in one Android app.
+
+The MVP is a **closed beta**, in **Bahasa Indonesia and English**, on the **Free plan only**, with **no real payments**. It implements a thin slice of three pillars (Intelligence, Knowledge, Productivity) around one connected workflow. Automation and Ecosystem are out of scope.
+
+## 2. In scope
+
+| Capability | MVP boundary |
+| --- | --- |
+| Accounts | Email + password, email verification, password reset, session renewal, sign out, in-app account deletion (OPEN-07, OPEN-04). |
+| AI chat | Streaming replies, stop, retry, markdown and math rendering, model choice from the server list, professional tone, localized errors. |
+| Conversations | List, auto-title, rename, delete, restore history, incomplete-message states. Not included: search, folders, sharing. |
+| Documents | Upload PDF (text layer), TXT, Markdown; server processing; preview; delete; per-plan limits. Not included: OCR, scanned PDFs, images, DOCX. |
+| User-controlled context | User selects documents and saved notes per conversation/message. Context budget shown before send. No default exposure of the library. |
+| Saved notes | Save an AI reply as a note or write one; attach as context; edit; delete. No automatic memory. |
+| Study workspace | Study sets with materials, AI study brief, practice questions with self-assessment, editable study plan, local reminders, progress. |
+| Usage and plan | Server-authoritative Free entitlements, usage screen, limit messages, read-only plan screen. No checkout. |
+| Settings | Language, theme, account, granular delete controls, about/licenses, sign out. |
+| Backend and operations | Provider-independent AI Gateway with one production provider, server-side auth and authorization, usage accounting and reservations, rate limits, global spend cap, health checks, structured logs without content, migrations, backups plan. |
+
+## 3. Out of scope for the MVP
+
+- Custom OS, launcher, widgets, shortcuts, share targets.
+- Workflow builder, scheduled AI actions, external app integrations, tool execution.
+- Google Sign-In, social login, passkeys, multi-factor authentication.
+- Bring-your-own-key or connecting consumer AI subscriptions.
+- Real payment collection, in-app purchases, referral credits, paid plans.
+- OCR, handwriting recognition, image input, voice input, DOCX, spreadsheets, slides.
+- Web app, desktop app, iOS app, browser extension.
+- Standalone projects, general task inbox, system calendar sync, push notifications.
+- Team sharing, public links, community content.
+- Full-text search across everything, automatic memory, embeddings or vector database.
+- Admin web console. Operator tasks use scripts and database access in the first beta.
+
+Anything not listed in section 2 is out of scope by default. Adding scope requires updating this file and PRODUCT_REQUIREMENTS first.
+
+## 4. Signature workflow in the MVP
+
+1. Student creates a study set: subject, exam date, and selected documents.
+2. Student generates a study brief: key concepts, explanations, source references.
+3. Student reviews practice questions, reveals answers, marks "got it" or "review".
+4. Student generates a study plan from the brief and exam date, then edits sessions.
+5. Student sets local reminders for sessions.
+6. Student marks sessions done; progress updates on the study set.
+7. Student can open a chat from the study set with the same materials attached, ask follow-up questions, and save useful replies as notes.
+
+This workflow must work end to end with real data before beta. Disconnected features that do not complete a step are not useful.
+
+## 5. Assumptions to validate in beta
+
+No user interviews have been done yet. These assumptions are unproven:
+
+| ID | Assumption | How beta tests it | Risk if false |
+| --- | --- | --- | --- |
+| AS-01 | Students have text-based PDF or text materials for their exams. | Measure upload success and scan-only rejection rate. | If scans dominate, OCR moves earlier. |
+| AS-02 | Students will upload materials when the value is clear. | Track upload-to-first-study-set conversion. | Signature workflow fails if upload is rejected. |
+| AS-03 | A generated brief, questions, and plan save more time than they cost. | Track workflow completion and return use. | The AI layer is decorative; rethink the workflow. |
+| AS-04 | A single Android app is better than the tools students already combine. | Compare workflow completion and repeat use. | Product has no reason to exist. |
+| AS-05 | AI explanations in Bahasa Indonesia are good enough for exam subjects. | Sample outputs across common subjects; collect in-app "helpful" feedback later. | Language quality becomes a blocker. |
+| AS-06 | Some students will pay enough to cover AI and infrastructure cost. | Beta willingness-to-pay question; usage cost per active user. | Subscription model needs change. |
+
+## 6. Beta success signals (targets are hypotheses)
+
+- Activation: a new user creates a study set with at least one ready document.
+- Core value: at least one completed practice session and one completed plan task.
+- Retention: users return to a study set before their exam date.
+- Reliability: crash-free sessions at or above 99%, and provider/network failures handled without data loss.
+- Cost guardrail: AI cost per active beta user stays under the monthly cap set with OPEN-03.
+- Every failure state occurs with an honest message and a next step.
+
+Targets will be set with the owner after the first beta cohort; they are not commitments now.
+
+## 7. Beta cohort and gates
+
+**Proposed cohort:** 20 to 50 students aged 18+ in Indonesia via Google Play closed testing, invited by code or email list (OPEN-09). Distribution, consent, and account deletion must be ready first.
+
+**Beta release gates**
+
+- [ ] Phase 0 approved and decisions that block implementation resolved.
+- [ ] Phases 1 to 6 complete: architecture, design system, AI core, knowledge, study workflow, usage and limits.
+- [ ] End-to-end signature workflow verified on a release build with real backend and provider.
+- [ ] Security tests pass: access control, limit bypass, upload handling, prompt injection containment, secret scan clean.
+- [ ] Privacy policy, terms, age policy, and data-retention behavior approved by owner (OPEN-04, OPEN-05).
+- [ ] Provider account, spend cap, and credentials approved and stored only in server secrets (OPEN-03, OPEN-06).
+- [ ] Monitoring, backup, rollback, and incident contact documented.
+- [ ] Store listing, community guidelines, and support channel ready.
+- [ ] No public release without explicit owner authorization.
+
+## 8. What is intentionally thin
+
+- One AI provider behind a real gateway; a second provider is post-MVP.
+- Lexical document retrieval (PostgreSQL text search and chunk selection) instead of embeddings in the MVP; quality is measured before adding a vector store.
+- Free plan only; plan UI is real but read-only.
+- Local reminders only; no push infrastructure.
+- Operator tooling is scripts, not an admin console.
+- Study brief and plan generation are synchronous background calls with progress states; no queue orchestration platform unless Phase 1 justifies it.
+
+## 9. Scope change rule
+
+New scope is accepted only when it is needed to complete the signature workflow or to fix a verified security, privacy, or reliability problem. Record the change in PRODUCT_DECISIONS and update this file before implementation.
