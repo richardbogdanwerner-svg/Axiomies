@@ -1,7 +1,7 @@
 # AXIOMIES — Project Status
 
 **Last updated:** 2026-12-29  
-**Current phase:** Phase 0 — Product re-establishment (documents prepared; owner review pending)  
+**Current phase:** Phase 0 — Product re-establishment (documents complete; owner review pending)  
 **Current branch:** `docs/phase-0`  
 **Latest verified commit on `main`:** `641c1cf3397a9bc2b21f974f1054fb44423e93c5` (empty tree)
 
@@ -26,14 +26,14 @@ No existing work was deleted or overwritten in Phase 0. The six Phase 0 document
 
 | Deliverable | Status |
 | --- | --- |
-| [PROJECT_CHARTER.md](phase-0/PROJECT_CHARTER.md) | Committed on `docs/phase-0` (commit `b986619`) |
-| [PRODUCT_DECISIONS.md](phase-0/PRODUCT_DECISIONS.md) | Committed on `docs/phase-0` (commit `b986619`) |
-| [PRODUCT_REQUIREMENTS.md](phase-0/PRODUCT_REQUIREMENTS.md) | Committed on `docs/phase-0` (commit `a6671c5`) |
-| [MVP_SCOPE.md](phase-0/MVP_SCOPE.md) | Committed on `docs/phase-0` (commit `a6671c5`) |
-| [USER_WORKFLOWS.md](phase-0/USER_WORKFLOWS.md) | Committed on `docs/phase-0` (commit that adds this file) |
-| PROJECT_STATUS.md | Committed on `docs/phase-0` (commit that adds this file) |
+| [PROJECT_CHARTER.md](phase-0/PROJECT_CHARTER.md) | Committed on `docs/phase-0` (`b986619`) |
+| [PRODUCT_DECISIONS.md](phase-0/PRODUCT_DECISIONS.md) | Committed on `docs/phase-0` (`b986619`) |
+| [PRODUCT_REQUIREMENTS.md](phase-0/PRODUCT_REQUIREMENTS.md) | Committed on `docs/phase-0` (`a6671c5`) |
+| [MVP_SCOPE.md](phase-0/MVP_SCOPE.md) | Committed on `docs/phase-0` (`a6671c5`) |
+| [USER_WORKFLOWS.md](phase-0/USER_WORKFLOWS.md) | Committed on `docs/phase-0` (`db6d0c3`) |
+| PROJECT_STATUS.md | Committed on `docs/phase-0` (`db6d0c3`), updated by the commit that records this check |
 
-**Not yet done:** owner review; merge of `docs/phase-0` into `main`; branch protection; secret scanning; a pull request for review.
+**Not yet done:** owner review; merge of `docs/phase-0` into `main`; branch protection; secret scanning.
 
 ## 3. Verified results
 
@@ -42,14 +42,14 @@ No existing work was deleted or overwritten in Phase 0. The six Phase 0 document
 | Application build | Not applicable — no application code exists |
 | Automated tests | Not applicable — no code or test setup exists |
 | CI | Not configured |
-| Documentation consistency check | Pending — to be run after all six files are committed on the branch; result added in a follow-up commit or PR comment |
+| Documentation consistency check | Passed on 2026-12-29 on files at `db6d0c3`: six required files exist and are non-empty; relative links resolve; all referenced PD, OPEN, and AS IDs are defined; key facts match across documents (Free-only beta, 18+ beta, OCR excluded, no fake purchase, server-authoritative limits, tagline, four navigation destinations). |
 
 ## 4. Work state
 
 | Work | State |
 | --- | --- |
 | Repository inspection and audit | Done |
-| Phase 0 documents | Written and committed on `docs/phase-0`; awaiting owner review |
+| Phase 0 documents | Written, committed on `docs/phase-0`, consistency checked; awaiting owner review |
 | Phase 1 architecture | Planned — not started |
 | Application code | Not started |
 
