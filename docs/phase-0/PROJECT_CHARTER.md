@@ -47,7 +47,7 @@ This thesis is not yet validated with real students. It is the main assumption s
 
 ### Weak ideas challenged
 
-- **"Use any AI service" does not mean consumer subscriptions work through APIs.** ChatGPT Plus/Pro and Claude Pro/Max are billed separately from API accounts and do not automatically provide API access. The MVP uses AXIOMIES-managed provider access; bring-your-own-key (BYOK) is deferred (OPEN-10). Provider comparison is in [AI_PROVIDER_EVALUATION.md](AI_PROVIDER_EVALUATION.md).
+- **"Use any AI service" does not mean consumer subscriptions work through APIs.** ChatGPT Plus/Pro and Claude Pro/Max are billed separately from API accounts and do not automatically provide API access. The MVP uses AXIOMIES-managed provider access; bring-your-own-key (BYOK) is deferred (OPEN-10). Provider comparison is in [AI_PROVIDER_EVALUATION.md](AI_PROVIDER_EVALUATION.md); the first provider is not selected yet (OPEN-03).
 - **"AI operating system" is an ambition, not an MVP requirement.** AXIOMIES is not a custom OS. Launchers, widgets, automation, and deep external integrations come only after the core is reliable.
 - **Five pillars do not mean five products in one release.** The MVP implements a thin slice of Intelligence, Knowledge, and Productivity. Automation and Ecosystem are deferred.
 - **Do not add productivity features that the exam workflow does not use.** Tasks exist to execute the study plan, not as a general to-do app in the MVP.
