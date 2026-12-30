@@ -38,13 +38,18 @@ Proposed mix (fixed target, 10 participants):
 
 If round 1 reveals a problem with a segment or question, round 2 may adjust recruitment within these three segments. The total target stays 10 completed interviews, and the thresholds do not change.
 
-Recruit across these dimensions, not to fill quotas mechanically:
+**Recruitment diversity monitoring (practical, not statistical):** Record de-identified counts for these dimensions in the recruitment log. This is descriptive monitoring, not a quota, and it does not make the sample representative.
 
-- Urban and non-urban; public and private institutions.
-- Low-end, mid-range, and higher-end Android phones; check whether their materials sit mainly on a phone or a laptop.
-- Students who already use AI tools and students who do not.
-- Students with different data-cost and connectivity constraints.
-- Bahasa Indonesia speakers who study partly in English and those who study mostly in Indonesian.
+| Dimension | Categories to record | Monitoring rule |
+| --- | --- | --- |
+| Location | Urban / non-urban | After round 1 and at close, report counts and gaps. If a category is missing or one category has 8 or more of the 10 participants, record the gap and adjust outreach for round 2 where possible. Do not change the sample size or thresholds. |
+| Institution type | Public / private / other | Same monitoring rule. |
+| Primary device | Low-end / mid-range / higher-end Android; phone-only / phone plus laptop | Same monitoring rule. Ask about the device used for study, not its price. |
+| AI study use | Regular / occasional / none | Same monitoring rule. |
+| Connectivity and data cost | Constrained / not constrained (self-described) | Same monitoring rule. Record the participant's own description only. |
+| Study language | Mostly Bahasa Indonesia / mixed or mostly English | Same monitoring rule. |
+
+Report the observed counts and any gaps in the validation note. State that the sample is purposive and not statistically representative. If a gap limits interpretation, record it as a limitation; do not recruit extra participants to fill a category unless the owner approves a new round under section 7.1.
 
 **Age:** recruit adults aged 18+ first. Do not include minors until OPEN-04 (legal basis and parental consent) is approved. If under-18 students are later included, require guardian consent and a documented process approved by the owner.
 
@@ -124,7 +129,7 @@ Optional follow-up: ask for permission to contact them again for a prototype tes
 
 ### V1 — Material format probe (with the 10 discovery participants)
 
-With consent, help the participant classify materials from their recent exam into:
+With consent, help each of the 10 completed V0 participants classify materials from their recent exam into:
 
 - PDF with selectable/copyable text
 - PDF that is a scan or photo only
@@ -133,7 +138,7 @@ With consent, help the participant classify materials from their recent exam int
 - Handwritten notes on paper or tablet
 - Plain text or Markdown notes
 
-Record only anonymized counts and notes for all 10 participants. Do not collect the files themselves. This tests AS-01 and measures the scan-only rate that OCR would need to solve.
+Record only anonymized counts and notes for all 10 participants. Do not collect the files themselves. V1 supplies the data for the Document feasibility criterion in section 7. A participant without usable V1 probe data is handled under section 7.1. This tests AS-01 and measures the scan-only rate that OCR would need to solve.
 
 ### V2 — Concept and usability test (after Phase 2 mock screens exist)
 
@@ -144,6 +149,18 @@ Use a fixed sample of **5 completed participants**, including at least 2 who did
 - Select or remove a document as context.
 - Mark a practice answer "got it" or "review".
 - Find progress on a study plan.
+
+**Task-level pass/fail (fixed before testing).** A task passes only when the participant completes it without help. Help means any facilitator instruction about the next step after the task starts; a neutral repeat of the task text is allowed. A completed session means the participant attempted all five tasks and the notes are usable. A passed session means all five tasks pass and the participant correctly explains that selected materials are sent to AI only when they choose them.
+
+| Task | Pass condition |
+| --- | --- |
+| 1. Create a study set and add sample material | Creates a study set, adds the sample material, and saves it without help. |
+| 2. Find study-brief generation | Finds where to generate the study brief without help. |
+| 3. Select or remove a document as context | Adds a document as context and removes it, with the selected context visible, without help. |
+| 4. Mark a practice answer | Reveals an answer and marks it "got it" or "review" without help. |
+| 5. Find plan progress | Finds progress on the study plan and reads it correctly without help. |
+
+The V2 criterion in section 7 passes when at least 4 of the 5 completed sessions are passed sessions. A session that completes the tasks with help, or fails the context explanation, is a completed session but not a passed session.
 
 Measure task completion without help, points of confusion, whether participants understand user-controlled context, and whether the connected loop feels useful. This tests AS-02, AS-03, and AS-04 before build and beta.
 
@@ -167,8 +184,8 @@ These are **proposed provisional thresholds** for judging discovery and prototyp
 | --- | --- | --- |
 | Real exam job | At least 6 of 10 completed V0 participants describe a current study problem that the workflow addresses and name a concrete step they would use for their next exam. | Revisit target segment or workflow before building further. |
 | Advantage over current tools | At least 5 of 10 completed V0 participants say the integrated workflow would replace at least one tool or workaround they use now. | Narrow the promise or question whether the product has a reason to exist (AS-04). |
-| Document feasibility | At least 7 of 10 completed V0 participants can find at least one text-based PDF, TXT, or Markdown file among their recent materials. If 4 or more of 10 participants have only scan/photo materials (more than 30%), review OCR priority. | Reconsider PD-06 or target a segment with text-based materials. |
-| Understanding and control | At least 4 of 5 completed V2 participants complete the core mock tasks without help and can explain that selected materials are sent to AI only when they choose them. | Simplify the workflow and context controls before beta. |
+| Document feasibility (V1 probe) | All 10 completed V0 participants must complete the V1 material-format probe with usable data; if fewer than 10 have usable data, section 7.1 applies and the criterion is inconclusive. At least 7 of 10 completed V0 participants with usable V1 probe data report at least one text-based PDF, TXT, or Markdown file among their recent materials. If 4 or more of 10 participants have only scan/photo materials (more than 30%), review OCR priority. | Reconsider PD-06 or target a segment with text-based materials. |
+| Understanding and control (V2) | At least 4 of 5 completed V2 participants are passed sessions under the task-level rules in section 6: all five mock tasks completed without help and correct explanation that selected materials are sent to AI only when they choose them. | Simplify the workflow and context controls before beta. |
 | AI output quality | Before beta, a reviewed sample of study briefs, questions, and plans in Bahasa Indonesia and English meets the review checklist: accurate, clear, natural language, and faithful to the source material. No critical factual error passes unreviewed. | Fix prompts, model choice, or source handling; do not ship a known-bad output. |
 | Return use in beta | A meaningful share of beta users return to a study set before their exam date, and complete at least one practice session and one plan task. Final numeric targets are set with the owner before Phase 8. | Investigate whether the workflow is useful once or only a demo. |
 | Willingness to pay | At least 3 of 10 completed V0 participants say they would consider paying for a clearly useful part of the workflow, and they name what they would pay for. | Revisit plan packaging and value before Phase 6; do not add payments in beta. |
@@ -176,7 +193,7 @@ These are **proposed provisional thresholds** for judging discovery and prototyp
 ### 7.1 Incomplete or inconclusive samples
 
 - **Replace incomplete sessions.** A withdrawal, no-show, unusable recording or notes, or incomplete interview does not count toward the fixed target. Replace it to reach 10 completed V0 interviews or 5 completed V2 sessions. Record every replacement and the reason in the validation note.
-- **Missing answers.** If a participant skips a question needed for a criterion, exclude that participant from that criterion's denominator and report both the denominator and the count. If the denominator is below 10 for V0 or below 5 for V2, that criterion is inconclusive and cannot pass.
+- **Missing answers.** If a participant skips a question needed for a criterion, exclude that participant from that criterion's denominator and report both the denominator and the count. This applies to V1 probe data in the same way: a V0 participant with no usable V1 answer is excluded from the Document feasibility criterion's denominator, and fewer than 10 makes that criterion inconclusive. If the denominator is below 10 for V0 or below 5 for V2, that criterion is inconclusive and cannot pass.
 - **Too few completed sessions.** If fewer than 10 completed V0 interviews or fewer than 5 completed V2 sessions exist when a decision is needed, mark the affected criteria incomplete or inconclusive. Do not scale a partial result up to the fixed sample and do not treat it as a pass. Present the gap and ask the owner whether to recruit replacements before continuing.
 - **Mixed or contradictory results.** Report all counts, negative cases, and missing data. A criterion that meets its threshold while another fails does not count as overall success; follow the decision rule below.
 - **Extra rounds.** If the fixed sample gives an inconclusive result, do not simply add more participants until a threshold passes. Any additional sample must be agreed with the owner before more interviews are run, and its results are reported separately.
