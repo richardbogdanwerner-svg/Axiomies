@@ -1,8 +1,8 @@
 # AXIOMIES — MVP Scope
 
-**Status:** Phase 0 draft for owner review  
-**Date:** 2026-12-29  
-**Related:** [PROJECT_CHARTER.md](PROJECT_CHARTER.md), [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md), [USER_WORKFLOWS.md](USER_WORKFLOWS.md), [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md)
+**Status:** Phase 0 revised package for owner review (revision 2)  
+**Date:** 2026-12-30  
+**Related:** [PROJECT_CHARTER.md](PROJECT_CHARTER.md), [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md), [USER_WORKFLOWS.md](USER_WORKFLOWS.md), [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md), [AI_PROVIDER_EVALUATION.md](AI_PROVIDER_EVALUATION.md), [STUDENT_VALIDATION_PLAN.md](STUDENT_VALIDATION_PLAN.md)
 
 ## 1. MVP statement
 
@@ -55,9 +55,9 @@ This workflow must work end to end with real data before beta. Disconnected feat
 
 ## 5. Assumptions to validate in beta
 
-No user interviews have been done yet. These assumptions are unproven:
+No user interviews have been done yet. These assumptions are unproven. [STUDENT_VALIDATION_PLAN.md](STUDENT_VALIDATION_PLAN.md) defines the discovery interviews, material-format probe, prototype test, and beta measurement that will test them. No validation has occurred and no findings exist.
 
-| ID | Assumption | How beta tests it | Risk if false |
+| ID | Assumption | How the validation plan tests it | Risk if false |
 | --- | --- | --- | --- |
 | AS-01 | Students have text-based PDF or text materials for their exams. | Measure upload success and scan-only rejection rate. | If scans dominate, OCR moves earlier. |
 | AS-02 | Students will upload materials when the value is clear. | Track upload-to-first-study-set conversion. | Signature workflow fails if upload is rejected. |
@@ -75,7 +75,7 @@ No user interviews have been done yet. These assumptions are unproven:
 - Cost guardrail: AI cost per active beta user stays under the monthly cap set with OPEN-03.
 - Every failure state occurs with an honest message and a next step.
 
-Targets will be set with the owner after the first beta cohort; they are not commitments now.
+Discovery and prototype thresholds are proposed in [STUDENT_VALIDATION_PLAN.md](STUDENT_VALIDATION_PLAN.md). Final beta targets will be set with the owner before Phase 8 using discovery findings; they are hypotheses, not commitments now.
 
 ## 7. Beta cohort and gates
 
@@ -83,19 +83,21 @@ Targets will be set with the owner after the first beta cohort; they are not com
 
 **Beta release gates**
 
-- [ ] Phase 0 approved and decisions that block implementation resolved.
+- [ ] Phase 0 revised package approved; OPEN-05 and OPEN-06 resolved before Phase 1 architecture sign-off; later OPEN items resolved before their gates.
+- [ ] Discovery interviews and material-format probe (V0/V1) complete; aggregate findings reviewed by owner without personal data in the repository.
+- [ ] Phase 2 concept test (V2) complete and workflow issues addressed before beta.
 - [ ] Phases 1 to 6 complete: architecture, design system, AI core, knowledge, study workflow, usage and limits.
 - [ ] End-to-end signature workflow verified on a release build with real backend and provider.
 - [ ] Security tests pass: access control, limit bypass, upload handling, prompt injection containment, secret scan clean.
 - [ ] Privacy policy, terms, age policy, and data-retention behavior approved by owner (OPEN-04, OPEN-05).
-- [ ] Provider account, spend cap, and credentials approved and stored only in server secrets (OPEN-03, OPEN-06).
+- [ ] Provider account, spend cap, credentials, data-retention settings, and provider terms approved and stored only in server secrets (OPEN-03, OPEN-06).
 - [ ] Monitoring, backup, rollback, and incident contact documented.
 - [ ] Store listing, community guidelines, and support channel ready.
 - [ ] No public release without explicit owner authorization.
 
 ## 8. What is intentionally thin
 
-- One AI provider behind a real gateway; a second provider is post-MVP.
+- One AI provider behind a real gateway; the provider is not selected yet (OPEN-03, see [AI_PROVIDER_EVALUATION.md](AI_PROVIDER_EVALUATION.md)); a second provider is post-MVP.
 - Lexical document retrieval (PostgreSQL text search and chunk selection) instead of embeddings in the MVP; quality is measured before adding a vector store.
 - Free plan only; plan UI is real but read-only.
 - Local reminders only; no push infrastructure.
