@@ -14,6 +14,8 @@ All product and vendor facts below were checked against official provider docume
 
 This document records a recommendation for owner decision. It is not an approved provider selection. Published benchmark data does not establish that one provider is superior to AXIOMIES' needs. Both OpenAI and Anthropic must undergo the same bilingual AXIOMIES evaluation before the production provider is selected.
 
+**Evaluation access is not production approval.** Under OPEN-03, the owner may separately authorize limited evaluation-only access and a small capped evaluation budget for both OpenAI and Anthropic. That limited authorization would let the same bilingual AXIOMIES evaluation run before production provider selection. It would not select or approve a production provider, authorize production credentials or production data use, or approve production data-processing terms. No evaluation access, account, credential, or budget is authorized now. Both providers remain unapproved for production.
+
 ## 2. Consumer subscriptions are not API access
 
 - **OpenAI:** ChatGPT and the OpenAI API platform have separate billing systems. API credits are tied to an API organization and are separate from a ChatGPT subscription. Source: OpenAI Help Center, "Managing billing for ChatGPT and the API platform", retrieved 2026-12-30.
@@ -166,19 +168,19 @@ Why OpenAI remains a credible alternative:
 
 **Still pending explicit owner approval (OPEN-03):**
 
-- Production provider selection after the bilingual AXIOMIES evaluation.
-- Final provider choice and model allowlist.
-- Account ownership and organization setup.
-- API key creation, storage, rotation, and access authorization. Keys stay only in server secrets; never in Android or the repository.
-- Monthly hard spend cap, per-user limits, and alert thresholds.
-- Acceptance of provider terms, DPA, sub-processors, and data-retention settings; confirmation of whether ZDR or a specific region is required.
-- Budget approval for any paid API usage.
+- Evaluation-only authorization for limited accounts, credentials, terms acceptance, and a capped evaluation budget for both providers so the same bilingual AXIOMIES evaluation can run. This is a limited authorization, not production approval; it selects neither provider for production.
+- Production provider selection after the bilingual AXIOMIES evaluation, and the final production model allowlist.
+- Production account ownership and organization setup.
+- Production API key creation, storage, rotation, and access authorization. Keys stay only in server secrets; never in Android or the repository.
+- Production monthly hard spend cap, per-user limits, and alert thresholds.
+- Acceptance of provider terms, DPA, sub-processors, and data-retention settings for production; confirmation of whether ZDR or a specific region is required.
+- Budget approval for any paid API usage, including any evaluation spend.
 
 No provider account, API key, or paid service has been created or activated for this evaluation. Research used public documentation only.
 
 ## 6. Evaluation to run on both providers before production selection and spend
 
-Before selecting a production provider or making the first production AI call, the gateway test suite must run the same fixed bilingual AXIOMIES evaluation against both OpenAI and Anthropic at paired tiers. Use synthetic or public-domain study materials, not real student data. The evaluation must be completed and reviewed by the owner before production selection. Proposed measures:
+Before selecting a production provider or making the first production AI call, the gateway test suite must run the same fixed bilingual AXIOMIES evaluation against both OpenAI and Anthropic at paired tiers. This requires separate owner-approved evaluation-only access, terms acceptance, credentials, and a capped evaluation budget for both providers under OPEN-03. Evaluation-only authorization does not select or approve a production provider. Use synthetic or public-domain study materials, not real student data. The evaluation must be completed and reviewed by the owner before production selection. Proposed measures:
 
 - Explanation clarity and correctness on school and university topics in Bahasa Indonesia and English, reviewed against a rubric.
 - Mathematical and formula accuracy, and retention of source references.
