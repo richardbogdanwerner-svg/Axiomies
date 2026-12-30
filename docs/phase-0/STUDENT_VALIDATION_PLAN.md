@@ -26,15 +26,17 @@ This plan defines practical steps to test them before we build too far or open a
 
 ### 3.1 Proposed discovery sample
 
-**Goal:** 8 to 12 semi-structured discovery interviews in two rounds, plus a small material-format check. This is a practical sample for learning, not a statistically representative survey. Record the real sample; do not describe it as representative of all Indonesian students.
+**Goal:** 10 completed semi-structured discovery interviews, run in two rounds of 5, plus a material-format probe. The sample size is fixed in advance. This is a practical sample for learning, not a statistically representative survey. Record the real sample; do not describe it as representative of all Indonesian students.
 
-Proposed mix:
+Proposed mix (fixed target, 10 participants):
 
 | Segment | Proposed count | Why included |
 | --- | --- | --- |
-| High school students preparing for school exams or UTBK/SNBT | 3 to 4 | Large exam-preparation need; heavy use of PDFs, question banks, and notes. |
-| University students preparing for midterm or final exams | 3 to 4 | Own lecture notes, slides, and textbooks; likely to combine several tools. |
-| Vocational, certificate, or other exam takers (for example CPNS or language tests) | 2 to 3 | Tests whether the workflow fits exam preparation outside school and campus. |
+| High school students preparing for school exams or UTBK/SNBT | 4 | Large exam-preparation need; heavy use of PDFs, question banks, and notes. |
+| University students preparing for midterm or final exams | 4 | Own lecture notes, slides, and textbooks; likely to combine several tools. |
+| Vocational, certificate, or other exam takers (for example CPNS or language tests) | 2 | Tests whether the workflow fits exam preparation outside school and campus. |
+
+If round 1 reveals a problem with a segment or question, round 2 may adjust recruitment within these three segments. The total target stays 10 completed interviews, and the thresholds do not change.
 
 Recruit across these dimensions, not to fill quotas mechanically:
 
@@ -120,7 +122,7 @@ Optional follow-up: ask for permission to contact them again for a prototype tes
 
 ## 6. Additional validation steps
 
-### V1 — Material format probe (with discovery participants)
+### V1 — Material format probe (with the 10 discovery participants)
 
 With consent, help the participant classify materials from their recent exam into:
 
@@ -131,11 +133,11 @@ With consent, help the participant classify materials from their recent exam int
 - Handwritten notes on paper or tablet
 - Plain text or Markdown notes
 
-Record only anonymized counts and notes. Do not collect the files themselves. This tests AS-01 and measures the scan-only rate that OCR would need to solve.
+Record only anonymized counts and notes for all 10 participants. Do not collect the files themselves. This tests AS-01 and measures the scan-only rate that OCR would need to solve.
 
 ### V2 — Concept and usability test (after Phase 2 mock screens exist)
 
-Test with 5 to 8 participants, including some new students. Use static or clickable mock screens; do not imply the AI is live or that data is stored. Give realistic tasks:
+Use a fixed sample of **5 completed participants**, including at least 2 who did not take part in V0. Do not count a session as complete unless the core tasks were attempted and the notes are usable. Replace withdrawals or incomplete sessions as described in section 7.1. Use static or clickable mock screens; do not imply the AI is live or that data is stored. Give realistic tasks:
 
 - Create a study set and add a sample material.
 - Find where to generate a study brief and explain what will be sent to AI.
@@ -159,19 +161,28 @@ Invite 5 beta users to a follow-up interview after two weeks. Final beta success
 
 ## 7. Success criteria for the signature experience
 
-These are **proposed provisional thresholds** for judging discovery and prototype results. They are not findings and not yet approved beta commitments. Review them with the owner before testing; record any change.
+These are **proposed provisional thresholds** for judging discovery and prototype results. They are not findings and not yet approved beta commitments. Discovery criteria use the fixed V0 sample of 10 completed interviews. V2 criteria use the fixed sample of 5 completed participants. Review thresholds with the owner before testing; record any change.
 
-| Area | Proposed criterion | If it fails |
+| Area | Proposed criterion (fixed sample) | If it fails |
 | --- | --- | --- |
-| Real exam job | At least 6 of 10 discovery participants describe a current study problem that the workflow addresses and name a concrete step they would use for their next exam. | Revisit target segment or workflow before building further. |
-| Advantage over current tools | At least 5 of 10 say the integrated workflow would replace at least one tool or workaround they use now. | Narrow the promise or question whether the product has a reason to exist (AS-04). |
-| Document feasibility | At least 7 of 10 participants can find at least one text-based PDF, TXT, or Markdown file among their recent materials. If scan/photo-only materials dominate (more than 30% of observed cases), review OCR priority. | Reconsider PD-06 or target a segment with text-based materials. |
-| Understanding and control | At least 4 of 5 V2 participants complete the core mock tasks without help and can explain that selected materials are sent to AI only when they choose them. | Simplify the workflow and context controls before beta. |
+| Real exam job | At least 6 of 10 completed V0 participants describe a current study problem that the workflow addresses and name a concrete step they would use for their next exam. | Revisit target segment or workflow before building further. |
+| Advantage over current tools | At least 5 of 10 completed V0 participants say the integrated workflow would replace at least one tool or workaround they use now. | Narrow the promise or question whether the product has a reason to exist (AS-04). |
+| Document feasibility | At least 7 of 10 completed V0 participants can find at least one text-based PDF, TXT, or Markdown file among their recent materials. If 4 or more of 10 participants have only scan/photo materials (more than 30%), review OCR priority. | Reconsider PD-06 or target a segment with text-based materials. |
+| Understanding and control | At least 4 of 5 completed V2 participants complete the core mock tasks without help and can explain that selected materials are sent to AI only when they choose them. | Simplify the workflow and context controls before beta. |
 | AI output quality | Before beta, a reviewed sample of study briefs, questions, and plans in Bahasa Indonesia and English meets the review checklist: accurate, clear, natural language, and faithful to the source material. No critical factual error passes unreviewed. | Fix prompts, model choice, or source handling; do not ship a known-bad output. |
 | Return use in beta | A meaningful share of beta users return to a study set before their exam date, and complete at least one practice session and one plan task. Final numeric targets are set with the owner before Phase 8. | Investigate whether the workflow is useful once or only a demo. |
-| Willingness to pay | In discovery, at least 3 of 10 say they would consider paying for a clearly useful part of the workflow, and they name what they would pay for. | Revisit plan packaging and value before Phase 6; do not add payments in beta. |
+| Willingness to pay | At least 3 of 10 completed V0 participants say they would consider paying for a clearly useful part of the workflow, and they name what they would pay for. | Revisit plan packaging and value before Phase 6; do not add payments in beta. |
 
-Decision rule: review all results, including negative cases. If the criteria are met, continue. If results are mixed, revise the workflow, copy, segment, or scope and test again. If the core value criteria fail, pause and present the evidence to the owner before spending on later phases.
+### 7.1 Incomplete or inconclusive samples
+
+- **Replace incomplete sessions.** A withdrawal, no-show, unusable recording or notes, or incomplete interview does not count toward the fixed target. Replace it to reach 10 completed V0 interviews or 5 completed V2 sessions. Record every replacement and the reason in the validation note.
+- **Missing answers.** If a participant skips a question needed for a criterion, exclude that participant from that criterion's denominator and report both the denominator and the count. If the denominator is below 10 for V0 or below 5 for V2, that criterion is inconclusive and cannot pass.
+- **Too few completed sessions.** If fewer than 10 completed V0 interviews or fewer than 5 completed V2 sessions exist when a decision is needed, mark the affected criteria incomplete or inconclusive. Do not scale a partial result up to the fixed sample and do not treat it as a pass. Present the gap and ask the owner whether to recruit replacements before continuing.
+- **Mixed or contradictory results.** Report all counts, negative cases, and missing data. A criterion that meets its threshold while another fails does not count as overall success; follow the decision rule below.
+- **Extra rounds.** If the fixed sample gives an inconclusive result, do not simply add more participants until a threshold passes. Any additional sample must be agreed with the owner before more interviews are run, and its results are reported separately.
+- **No threshold changes.** Thresholds in the table are fixed before data collection. Do not lower a threshold after seeing results. Any change requires owner approval before further data collection and must be recorded here.
+
+Decision rule: review all results, including negative cases. If all criteria are met on the fixed samples, continue. If results are mixed, revise the workflow, copy, segment, or scope and test again with a new fixed sample agreed with the owner. If the core value criteria fail, or the sample is incomplete or inconclusive, pause and present the evidence to the owner before spending on later phases.
 
 ## 8. Reporting and schedule
 
@@ -181,6 +192,6 @@ Decision rule: review all results, including negative cases. If the criteria are
 | V2 concept test | Phase 2, once mock screens exist | Usability findings and workflow changes. |
 | V3 closed beta | Phase 8, after beta gates | Beta metrics and follow-up interview summary. |
 
-Reports go to the owner first. Only aggregate, de-identified summaries belong in the public repository; raw notes and recordings stay private. Every report states the real sample size and what was not tested.
+Reports go to the owner first. Only aggregate, de-identified summaries belong in the public repository; raw notes and recordings stay private. Every report states the real sample size, any missing data or replacement, and what was not tested.
 
 **Current state:** no interviews have been scheduled or conducted, no participants have been recruited, and no validation findings exist. The assumptions in [MVP_SCOPE.md](MVP_SCOPE.md) remain unproven.
