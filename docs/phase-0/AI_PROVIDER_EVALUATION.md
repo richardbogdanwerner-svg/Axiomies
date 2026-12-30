@@ -12,6 +12,8 @@ All product and vendor facts below were checked against official provider docume
 
 **AXIOMIES has not tested either provider on student materials.** No AXIOMIES quality evaluation has run. Statements about model quality come from provider positioning and published benchmarks, not from our own evidence.
 
+This document records a recommendation for owner decision. It is not an approved provider selection. Published benchmark data does not establish that one provider is superior to AXIOMIES' needs. Both OpenAI and Anthropic must undergo the same bilingual AXIOMIES evaluation before the production provider is selected.
+
 ## 2. Consumer subscriptions are not API access
 
 - **OpenAI:** ChatGPT and the OpenAI API platform have separate billing systems. API credits are tied to an API organization and are separate from a ChatGPT subscription. Source: OpenAI Help Center, "Managing billing for ChatGPT and the API platform", retrieved 2026-12-30.
@@ -60,9 +62,11 @@ Anthropic's multilingual support page reports zero-shot Global-MMLU scores as a 
 | Claude Sonnet 5.6 | 98.6% |
 | Claude Haiku 5.5 | 97.1% |
 
-Caveats from the same page: scores use adaptive thinking at `max` effort; up to 1.7% of questions were excluded when blocked or unanswered; Anthropic says to compare languages within a model, not to rank models. Global-MMLU is a knowledge benchmark, not a writing or explanation-quality test. Source: Anthropic, "Multilingual support", retrieved 2026-12-30.
+Caveats from the same page: scores use adaptive thinking at `max` effort; up to 1.7% of questions were excluded when blocked or unanswered; Anthropic says to compare languages within a model, not to rank models. **Global-MMLU is not an educational explanation benchmark.** It is a general knowledge test, not a measure of explanation clarity, study-plan quality, practice-question quality, or faithfulness to student materials. Source: Anthropic, "Multilingual support", retrieved 2026-12-30.
 
 OpenAI's models documentation says current models support multilingual capabilities. The OpenAI pages reviewed for this evaluation did not publish an Indonesian-specific score. This is a documentation gap, not proof that OpenAI is weak in Indonesian.
+
+**These published scores do not establish that Anthropic is superior to OpenAI.** The providers use different models and tokenizers, OpenAI has no comparable Indonesian score on the pages reviewed, and Global-MMLU does not test the AXIOMIES study workflow. Both providers must run the same bilingual AXIOMIES evaluation before production selection.
 
 ### 4.3 Input and output pricing
 
@@ -138,7 +142,7 @@ Status-page state is a point-in-time check, not a reliability score. Neither pro
 
 ## 5. Recommendation for OPEN-03
 
-**Recommend Anthropic Claude API as the preferred first production provider, subject to owner approval and a Phase 3 bilingual evaluation.**
+**Recommendation only: recommend Anthropic Claude API as the preferred candidate for owner consideration as the first production provider. No provider is approved. Both OpenAI and Anthropic must undergo the same bilingual AXIOMIES evaluation before the production provider is selected.**
 
 Proposed model use if Anthropic is approved:
 
@@ -147,7 +151,7 @@ Proposed model use if Anthropic is approved:
 
 Why Anthropic is preferred:
 
-1. It publishes Indonesian-specific benchmark data for every candidate model; OpenAI does not on the pages reviewed.
+1. It publishes Indonesian-specific Global-MMLU data for every candidate model; OpenAI does not on the pages reviewed. This is a transparency advantage only. It is not proof of better Indonesian explanations or of superiority over OpenAI.
 2. Sonnet 5.6 keeps standard price across the full 1M context; OpenAI raises prices above 272K input tokens.
 3. The Messages API is stateless, and Anthropic's Commercial Terms explicitly prohibit training on Customer Content. Sonnet 5.6 and Haiku 5.5 are not on Anthropic's Covered Models list that requires extra 30-day retention handling.
 4. Streaming, JSON-schema outputs, tool calling, and published retirement dates cover the MVP's needs.
@@ -156,10 +160,13 @@ Why OpenAI remains a credible alternative:
 
 1. `gpt-6.2-sol` and `gpt-6-luna` match Anthropic's list prices at the balanced and economy tiers, and `gpt-6.1-terra` adds an intermediate price point.
 2. OpenAI offers hosted tools and more regional endpoints (US, EU, Australia, India, Japan), which can matter after the MVP.
-3. The only clear evidence gap is the missing Indonesian-specific score; the Phase 3 head-to-head evaluation can close it.
+3. The only clear evidence gap is the missing Indonesian-specific score; the same bilingual AXIOMIES evaluation on both providers can close it.
+
+**Why this is not a selection:** the recommendation rests on published documentation, pricing, and terms, not on a claim that Anthropic is better at educational explanations. Global-MMLU is not an educational explanation benchmark, and published Indonesian scores do not establish superiority over OpenAI. Neither provider has been tested on AXIOMIES study tasks. Both providers must run the same bilingual AXIOMIES evaluation before production selection.
 
 **Still pending explicit owner approval (OPEN-03):**
 
+- Production provider selection after the bilingual AXIOMIES evaluation.
 - Final provider choice and model allowlist.
 - Account ownership and organization setup.
 - API key creation, storage, rotation, and access authorization. Keys stay only in server secrets; never in Android or the repository.
@@ -169,9 +176,9 @@ Why OpenAI remains a credible alternative:
 
 No provider account, API key, or paid service has been created or activated for this evaluation. Research used public documentation only.
 
-## 6. Evaluation to run before Phase 3 production spend
+## 6. Evaluation to run on both providers before production selection and spend
 
-Before the first production AI call, the gateway test suite should run the same fixed bilingual evaluation against both providers at paired tiers. Use synthetic or public-domain study materials, not real student data. Proposed measures:
+Before selecting a production provider or making the first production AI call, the gateway test suite must run the same fixed bilingual AXIOMIES evaluation against both OpenAI and Anthropic at paired tiers. Use synthetic or public-domain study materials, not real student data. The evaluation must be completed and reviewed by the owner before production selection. Proposed measures:
 
 - Explanation clarity and correctness on school and university topics in Bahasa Indonesia and English, reviewed against a rubric.
 - Mathematical and formula accuracy, and retention of source references.
@@ -181,7 +188,7 @@ Before the first production AI call, the gateway test suite should run the same 
 - Time to first token and full response time under normal conditions.
 - Failure and cancellation behavior during streaming.
 
-The results, sample inputs, and any failure cases belong in the Phase 3 report. Do not describe either provider as better for AXIOMIES before this evaluation is complete.
+The results, sample inputs, and any failure cases belong in the Phase 3 report. Do not describe either provider as better for AXIOMIES or as superior in Indonesian before this evaluation is complete. The same evaluation must run on both providers before production selection.
 
 ## 7. Sources verified on 2026-12-30
 
