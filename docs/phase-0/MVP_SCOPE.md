@@ -14,7 +14,7 @@ The MVP is a **closed beta**, in **Bahasa Indonesia and English**, on the **Free
 
 | Capability | MVP boundary |
 | --- | --- |
-| Accounts | Email + password, email verification, password reset, session renewal, sign out, in-app account deletion (OPEN-07, OPEN-04). |
+| Accounts | Email + password, email verification, password reset, session renewal, sign out, in-app account deletion, account-data correction, access and export (OPEN-07, OPEN-04, PRIV-05 to PRIV-07). |
 | AI chat | Streaming replies, stop, retry, markdown and math rendering, model choice from the server list, professional tone, localized errors. |
 | Conversations | List, auto-title, rename, delete, restore history, incomplete-message states. Not included: search, folders, sharing. |
 | Documents | Upload PDF (text layer), TXT, Markdown; server processing; preview; delete; per-plan limits. Not included: OCR, scanned PDFs, images, DOCX. |
@@ -22,8 +22,8 @@ The MVP is a **closed beta**, in **Bahasa Indonesia and English**, on the **Free
 | Saved notes | Save an AI reply as a note or write one; attach as context; edit; delete. No automatic memory. |
 | Study workspace | Study sets with materials, AI study brief, practice questions with self-assessment, editable study plan, local reminders, progress. |
 | Usage and plan | Server-authoritative Free entitlements, usage screen, limit messages, read-only plan screen. No checkout. |
-| Settings | Language, theme, account, granular delete controls, about/licenses, sign out. |
-| Backend and operations | Provider-independent AI Gateway with one production provider, server-side auth and authorization, usage accounting and reservations, rate limits, global spend cap, health checks, structured logs without content, migrations, backups plan. |
+| Settings | Language, theme, account and data correction, data access and export, provider data-processing notice, granular delete controls, about/licenses, sign out. |
+| Backend and operations | Provider-independent AI Gateway with one production provider, server-side auth and authorization, usage accounting and reservations, rate limits, global spend cap, health checks, structured logs without content, migrations, encrypted storage, encrypted backups with restore testing, server-side secret management, provider data-processing disclosure (PRIV-01 to PRIV-04). |
 
 ## 3. Out of scope for the MVP
 
@@ -90,6 +90,7 @@ Discovery and prototype thresholds are proposed in [STUDENT_VALIDATION_PLAN.md](
 - [ ] End-to-end signature workflow verified on a release build with real backend and provider.
 - [ ] Security tests pass: access control, limit bypass, upload handling, prompt injection containment, secret scan clean.
 - [ ] Privacy policy, terms, age policy, and data-retention behavior approved by owner (OPEN-04, OPEN-05).
+- [ ] Encryption at rest, encrypted backups with a recorded restore test, server-side secret management, provider data-processing disclosure, and data access, correction, export, and deletion verified (PRIV-01 to PRIV-07).
 - [ ] Provider account, spend cap, credentials, data-retention settings, and provider terms approved and stored only in server secrets (OPEN-03, OPEN-06).
 - [ ] Monitoring, backup, rollback, and incident contact documented.
 - [ ] Store listing, community guidelines, and support channel ready.

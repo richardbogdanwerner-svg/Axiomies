@@ -77,7 +77,7 @@ Each workflow lists what the user does, what the system must do, and how failure
 1. From Chats, start a new conversation.
 2. Model picker shows allowed models from the server, default preselected.
 3. Composer has a context control: add documents or saved notes. Selected items appear as removable chips.
-4. Before send, the app shows a context summary (selected item count and approximate budget where available).
+4. Before send, the app shows a context summary (selected item count and approximate budget where available). On the first request that sends selected content, show the PRIV-04 provider data-processing notice in the user's language; send continues only after the user acknowledges it. The notice is also available in Settings.
 5. Send. User message appears immediately; stream starts. Stop button replaces send while streaming.
 6. On completion, answer is saved. Conversation title is set from the first message if not set.
 7. Usage is settled server-side; the usage screen shows the updated numbers after refresh.
@@ -133,10 +133,12 @@ Each workflow lists what the user does, what the system must do, and how failure
 
 1. Language: switches UI immediately and saves. Existing AI content stays in its original language.
 2. Theme: system, light, or dark; saved locally; no flash of wrong theme on launch.
-3. Account: shows email and plan.
-4. Delete conversation, document, note, or study set: confirm exactly what is removed and what is kept.
-5. Delete account: requires password re-entry and explicit confirmation. On success, local data is wiped and app returns to onboarding. On failure, nothing is partially deleted silently; show the error and keep the account.
-6. Sign out: clears local tokens and cached private data, returns to sign-in.
+3. Account: shows email and plan. The user can correct the email address after password re-entry and email verification.
+4. Data access and export: the user requests an export of account data, sees progress or completion, and downloads it only after authentication. If the export fails, show an error and keep all data unchanged.
+5. Provider data-processing notice: the user can review the PRIV-04 notice again in Settings.
+6. Delete conversation, document, note, or study set: confirm exactly what is removed and what is kept.
+7. Delete account: requires password re-entry and explicit confirmation. On success, local data is wiped and app returns to onboarding. On failure, nothing is partially deleted silently; show the error and keep the account.
+8. Sign out: clears local tokens and cached private data, returns to sign-in.
 
 ## WF-09 — Cross-cutting failure behavior
 
