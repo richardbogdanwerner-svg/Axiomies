@@ -34,7 +34,7 @@ No existing work was deleted or overwritten in Phase 0. The seven Phase 0 docume
 | [USER_WORKFLOWS.md](phase-0/USER_WORKFLOWS.md) | Committed on `docs/phase-0` (`db6d0c3`; unchanged in revision 2) |
 | [STUDENT_VALIDATION_PLAN.md](phase-0/STUDENT_VALIDATION_PLAN.md) | Added on `docs/phase-0` (`ddec1ec`) |
 | [AI_PROVIDER_EVALUATION.md](phase-0/AI_PROVIDER_EVALUATION.md) | Added on `docs/phase-0` (`7ce53ed`) |
-| PROJECT_STATUS.md | Committed on `docs/phase-0` (`db6d0c3`, `6e13b1e`; revised 2026-12-30) |
+| PROJECT_STATUS.md | Committed on `docs/phase-0` (`db6d0c3`, `6e13b1e`; revised in `5c03aaf` and the verification follow-up commit) |
 
 **Not yet done:** owner approval of the revised Phase 0 package; merge of `docs/phase-0` into `main`; branch protection; secret scanning. PR #1 remains open and unmerged.
 
@@ -46,7 +46,7 @@ No existing work was deleted or overwritten in Phase 0. The seven Phase 0 docume
 | Automated tests | Not applicable — no code or test setup exists |
 | CI | Not configured |
 | Documentation consistency check — revision 1 (2026-12-29) | Passed — exit 0, no errors |
-| Documentation consistency check — revision 2 (2026-12-30) | Pending — run after this status commit; result added in a follow-up commit |
+| Documentation consistency check — revision 2 (2026-12-30) | Passed — exit 0, no errors. Checked 8 files (7 Phase 0 documents plus PROJECT_STATUS): files non-empty, relative links resolve, A/PD/OPEN/AS IDs defined, no old provider-lock language, validation plan states no findings, blocker wording present. Remote branch files matched local copies (SHA-256). Result recorded after status commit `5c03aaf`. |
 | Provider documentation verification (2026-12-30) | Official OpenAI and Anthropic pages checked; sources, prices, and dates recorded in [AI_PROVIDER_EVALUATION.md](phase-0/AI_PROVIDER_EVALUATION.md) |
 | Student validation | Not started — no interviews, participants, or findings |
 
