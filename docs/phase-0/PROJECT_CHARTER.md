@@ -75,7 +75,7 @@ Phases are executed in order. A phase starts only when the prior gate passes:
 | 0 | Charter, requirements, scope, workflows, validation plan, provider evaluation, decisions, status | Owner approves the revised Phase 0 package; OPEN-05 and OPEN-06 resolved before Phase 1 architecture sign-off |
 | 1 | Architecture, data model, API contracts, security model, testing and CI/CD plan | Design review; dependency versions verified from official sources; OPEN-05 and OPEN-06 approved |
 | 2 | Design system and core screens | Accessibility and design review of real screens; student concept test (V2) reviewed |
-| 3 | AI Gateway, first provider, chat, history, model choice, usage | Provider account, credentials, data terms, and spend cap approved (OPEN-03); auth/email provider approved (OPEN-07); backend and Android tests pass; secrets stay server-side |
+| 3 | AI Gateway, first provider, chat, history, model choice, usage | Evaluation-only access and capped budget for both providers approved under OPEN-03 before the bilingual evaluation; production provider, account, credentials, data terms, and spend cap approved under OPEN-03 before production use; auth/email provider approved (OPEN-07); backend and Android tests pass; secrets stay server-side |
 | 4 | Upload, extraction, context selection, saved notes, search basics | User isolation and untrusted-input tests pass |
 | 5 | Signature study workflow integration | End-to-end exam-preparation workflow verified |
 | 6 | Server-authoritative entitlements, limits, cost controls | Abuse and limit-bypass tests pass; OPEN-01 and OPEN-02 resolved; payments only on owner approval |
@@ -86,7 +86,7 @@ Phases are executed in order. A phase starts only when the prior gate passes:
 
 - **Honesty:** a feature is not "done" unless implemented, tested, documented, and committed. Status uses: planned, implemented, tested, committed, merged, released.
 - **Boundaries:** Android never holds provider API keys. Entitlements and usage are enforced on the server. Uploaded files and retrieved text are untrusted input.
-- **Owner approval required for:** destructive changes, credentials, paid services, public deployment, legal commitments, protected-branch merges, major architecture reversals, and privacy or security changes that materially affect users. Provider selection, account ownership, credentials, and spend follow OPEN-03; a Phase 0 recommendation is not approval. Phase 1 blockers and later-gate decisions are listed in [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md).
+- **Owner approval required for:** destructive changes, credentials, paid services, public deployment, legal commitments, protected-branch merges, major architecture reversals, and privacy or security changes that materially affect users. Provider selection, evaluation-only access, account ownership, credentials, and spend follow OPEN-03; a Phase 0 recommendation is not approval, and evaluation-only access is not production approval. Phase 1 blockers and later-gate decisions are listed in [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md).
 - **Autonomy:** routine, reversible engineering and documentation decisions within approved scope are made and recorded in [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md).
 - **No silent scope growth:** scope changes update MVP_SCOPE and PRODUCT_REQUIREMENTS first.
 
