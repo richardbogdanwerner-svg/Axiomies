@@ -10,7 +10,15 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import auth_routes, account_routes, document_routes, note_routes, study_routes, chat_routes, jobs
+from . import (
+    account_routes,
+    auth_routes,
+    chat_routes,
+    document_routes,
+    jobs,
+    note_routes,
+    study_routes,
+)
 from .config import Settings, default_settings
 from .db import init_db, make_engine, make_session_factory
 from .deps import ApiError

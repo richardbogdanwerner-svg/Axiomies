@@ -6,8 +6,8 @@ approval, credentials, data terms, and a spend cap.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from dataclasses import dataclass, field
-from typing import Iterator
 
 
 def estimate_tokens(text: str) -> int:

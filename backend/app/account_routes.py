@@ -4,6 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .auth_routes import send_email_token
@@ -103,6 +104,11 @@ def correct_email(
     user.email = email
     user.email_verified = False
     revoke_all_sessions(db, user.id)
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise ApiError(409, "email_in_use", "This email cannot be used.")
     send_email_token(db, request, user, "verify", settings)
     db.commit()
     return {"verification_required": True, "email": email}

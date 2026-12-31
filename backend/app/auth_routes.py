@@ -1,11 +1,12 @@
 """Authentication endpoints (API contract section 3)."""
 from __future__ import annotations
 
-from datetime import timedelta, timezone
+from datetime import timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .deps import (
@@ -13,7 +14,6 @@ from .deps import (
     current_session,
     get_db,
     normalize_email,
-    require_verified,
     revoke_all_sessions,
     valid_email,
 )
@@ -28,6 +28,9 @@ from .security import (
 )
 
 router = APIRouter(prefix="/v1/auth", tags=["auth"])
+
+# Used to keep sign-in timing similar when the email does not exist.
+_DUMMY_HASH = hash_password("not-a-real-password-1")
 
 
 class SignupBody(BaseModel):
@@ -110,7 +113,12 @@ def signup(body: SignupBody, request: Request, db: Session = Depends(get_db)):
         locale=(body.locale or "id") if (body.locale in ("id", "en")) else "id",
     )
     db.add(user)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:
+        # Two concurrent signups with the same email: the unique constraint picks one.
+        db.rollback()
+        raise ApiError(409, "email_in_use", "This email cannot be used.")
     send_email_token(db, request, user, "verify", settings)
     db.commit()
     return {"user_id": user.id, "verification_required": True}
@@ -121,6 +129,7 @@ def verify_email(body: TokenBody, db: Session = Depends(get_db)):
     token = (
         db.query(EmailToken)
         .filter(EmailToken.token_hash == token_hash(body.token), EmailToken.kind == "verify")
+        .with_for_update()
         .one_or_none()
     )
     now = utcnow()
@@ -162,7 +171,8 @@ def resend_verification(body: EmailBody, request: Request, db: Session = Depends
 def signin(body: SigninBody, request: Request, db: Session = Depends(get_db)):
     settings = request.app.state.settings
     user = db.query(User).filter(User.email == normalize_email(body.email)).one_or_none()
-    if user is None or not verify_password(body.password, user.password_hash):
+    password_hash = user.password_hash if user is not None else _DUMMY_HASH
+    if user is None or not verify_password(body.password, password_hash):
         raise ApiError(401, "invalid_credentials", "The email or password is incorrect.")
     if not user.email_verified:
         raise ApiError(403, "email_not_verified", "Verify your email before signing in.")
@@ -184,9 +194,13 @@ def signin(body: SigninBody, request: Request, db: Session = Depends(get_db)):
 @router.post("/refresh")
 def refresh(body: RefreshBody, request: Request, db: Session = Depends(get_db)):
     settings = request.app.state.settings
+    # Row lock: a concurrent refresh with the same token waits here. After the
+    # first rotation commits, the WHERE clause no longer matches the old hash,
+    # so the second call falls into the reuse branch and revokes the family.
     sess = (
         db.query(AuthSession)
         .filter(AuthSession.refresh_hash == token_hash(body.refresh_token))
+        .with_for_update()
         .one_or_none()
     )
     if sess is None:
@@ -243,6 +257,7 @@ def password_reset_confirm(body: ResetConfirmBody, db: Session = Depends(get_db)
     token = (
         db.query(EmailToken)
         .filter(EmailToken.token_hash == token_hash(body.token), EmailToken.kind == "reset")
+        .with_for_update()
         .one_or_none()
     )
     now = utcnow()
