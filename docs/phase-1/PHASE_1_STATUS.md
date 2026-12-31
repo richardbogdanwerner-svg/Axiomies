@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-31  \
 **Current phase:** Phase 1 — architecture and engineering foundation, proposed for owner review  \
 **Current branch:** `phase-1/architecture-foundation`  \
-**Branch head:** created from `main` at `89f0c66450c1a80619099637e8bf612da80d934b`; the initial package tip is `a956ee8dc5ae09ca07fa9dc69c91c1a347915870`, with documentation remediation commits after it  \
+**Branch head:** created from `main` at `89f0c66450c1a80619099637e8bf612da80d934b`; the initial package tip is `a956ee8dc5ae09ca07fa9dc69c91c1a347915870`, with review remediation commits after it on the same branch  \
 **Repository baseline:** `richardbogdanwerner-svg/Axiomies`  \
 **Pull request:** PR #2, draft and open, base `main`, head `phase-1/architecture-foundation`: https://github.com/richardbogdanwerner-svg/Axiomies/pull/2  \
 **Merge status:** not merged; phase-1 branch exists, no Phase 1 code committed yet in this session beyond the documentation package
@@ -108,6 +108,14 @@ Cross-checks run on the full package:
 - Every requirement, decision, and assumption ID used in `docs/phase-1/` exists in `docs/phase-0/`.
 - Section 6 headings are unique and in order; the generate, preview, export download, and provider-notice endpoints name their route.
 - No secret patterns found; no open owner decision is presented as approved.
+
+### 6.3 Review pass 3 — 2026-12-31
+
+A final wording check of the package found two remaining references to an undefined "the directive" or "a directive" in `ARCHITECTURE_DECISIONS.md` (`ADR-I3` and `ADR-E2`). Both now say `Master Directive V2`, which is the term used in Phase 0. No decision, reason, alternative, or open item changed.
+
+Re-check after remediation: all 12 files present and non-empty; relative links resolve; all internal section references resolve; no duplicate headings; no remaining "directive" reference outside this status history; no provider, cloud resource, or credential is activated; no secrets found.
+
+Remote commit for the wording fix: `b47a981`.
 
 ## 7. What was deliberately not done
 
