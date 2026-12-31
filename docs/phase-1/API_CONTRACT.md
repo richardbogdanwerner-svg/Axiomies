@@ -112,7 +112,7 @@ These cover `ACC-04`, `PRIV-06`, `SET-01`, and `SET-02`.
 ### 4.5 Provider data-processing notice acknowledgment
 
 - The app records acknowledgment per `PRIV-04`.
-- The server stores the acknowledgment state so the user can review the notice again in Settings and so the first selected-content send can be gated.
+- The server stores the acknowledgment state through `PATCH /v1/account/preferences` (section 4.4), so the user can review the notice again in Settings and so the first selected-content send can be gated.
 
 ## 5. Plan and usage endpoints
 
@@ -173,6 +173,7 @@ These cover `DOC-01` to `DOC-05`.
 ### 6.5 Document preview and context
 
 - The app can request document text preview or chunk selection for context where the contract supports it.
+- Uses `GET /v1/documents/{id}` for the preview and `POST /v1/context/preview` for selected context chunks.
 - Very long documents are chunked server-side; the user sees that only relevant sections are used when the document exceeds the input budget (`WF-04`).
 
 ## 7. Notes endpoints
@@ -224,7 +225,7 @@ These cover `STUDY-01` to `STUDY-07`.
 ### 8.3 Study brief generation
 
 - `POST /v1/study-sets/{id}/brief/generate`
-- Returns a job identifier or immediate result depending on the contract design for generation.
+- Runs as a background job (`BACKEND_ARCHITECTURE.md`); returns a job identifier. The client polls `GET /v1/jobs/{job_id}` for status.
 - Result: key concepts with short explanations and source references (`STUDY-02`).
 - Content is saved and labeled AI-generated (`STUDY-02`).
 - Regeneration replaces the brief and warns that edited content may be lost; it uses usage allowance (`WF-02`).
@@ -233,7 +234,8 @@ These cover `STUDY-01` to `STUDY-07`.
 ### 8.4 Practice generation
 
 - `POST /v1/study-sets/{id}/practice/generate`
-- Returns practice questions with answers and explanations (`STUDY-03`).
+- Runs as a background job (`BACKEND_ARCHITECTURE.md`); returns a job identifier. The client polls `GET /v1/jobs/{job_id}` for status.
+- Result: practice questions with answers and explanations (`STUDY-03`).
 - User reveals each answer, then marks "got it" or "review" (`STUDY-03`).
 - No automatic grading of free-text answers (`PD-15`).
 - Regeneration requires confirmation and uses usage allowance; previous questions remain intact on failure (`WF-03`).
@@ -247,6 +249,7 @@ These cover `STUDY-01` to `STUDY-07`.
 
 - `POST /v1/study-sets/{id}/plan/generate`
 - Requires an exam date and a brief or ready sources with a clear notice (`STUDY-04`).
+- Runs as a background job (`BACKEND_ARCHITECTURE.md`); returns a job identifier. The client polls `GET /v1/jobs/{job_id}` for status.
 - Result: sessions with date, topic, duration, and done state, spread before the exam date (`STUDY-04`).
 - Regeneration requires confirmation and warns that manual edits will be replaced (`STUDY-04`).
 
@@ -360,6 +363,7 @@ These cover `PRIV-05`.
 
 ### 11.3 Export download
 
+- `GET /v1/account/export/{job_id}/download`
 - Download is restricted to the authenticated user (`PRIV-05`).
 - Common machine-readable format, for example JSON plus original files where still retained (`PRIV-05`).
 - If export fails, the user sees an error and all data stays unchanged (`WF-08`).
@@ -372,7 +376,7 @@ These support file processing, generation, and export.
 
 - `GET /v1/jobs/{job_id}`
 - Returns job status and, where relevant, result reference.
-- Used for document processing and generation where the contract uses asynchronous jobs.
+- Used for document processing and study brief, practice, and study plan generation.
 
 ### 12.2 Document processing status
 
