@@ -17,6 +17,6 @@
 
 ## 2. What is not implemented or not verified
 
-- No real provider adapter. This is deliberate until OPEN-03 access, budget, terms, and keys are approved.
+- No real provider adapter (Anthropic, OpenAI, or DeepSeek). This is deliberate until OPEN-03 access, budget, terms, and keys are approved.
 - No evaluation has run. Quality, token cost, latency, and streaming behavior against real providers are unverified.
 - No live provider credential or network call was made.
