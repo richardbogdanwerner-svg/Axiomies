@@ -29,7 +29,7 @@ from .models import (
     User,
 )
 from .security import utcnow
-from .usage import reserve_usage, settle_usage
+from .usage import mark_usage_unknown, reserve_usage, settle_usage
 
 router = APIRouter(prefix="/v1", tags=["jobs"])
 
@@ -97,6 +97,11 @@ def _model_for(settings) -> dict:
 def _complete_with_usage(db: Session, settings, gateway, user_id: str, kind: str, model: dict, prompt: str) -> str:
     input_tokens = estimate_tokens(prompt) + 40
     event = reserve_usage(db, user_id, kind, settings, model, input_tokens, 512)
+    event_id = event.id
+    # Commit the reservation before the provider call so the lock rows are not
+    # held during network I/O, and so a crash during the call leaves a durable
+    # ``reserved`` row that later expires to ``unknown`` (fail closed).
+    db.commit()
     req = GatewayRequest(
         model_key=model["key"],
         provider=model["provider"],
@@ -104,8 +109,19 @@ def _complete_with_usage(db: Session, settings, gateway, user_id: str, kind: str
         messages=[{"role": "system", "content": system_prompt("id")}, {"role": "user", "content": prompt}],
         locale="id",
     )
-    result = gateway.complete(req)
-    settle_usage(db, event, model, result.input_tokens, result.output_tokens)
+    try:
+        result = gateway.complete(req)
+    except ProviderError:
+        # The provider may have billed the call even when it failed.
+        mark_usage_unknown(db, db.get(UsageEvent, event_id))
+        db.commit()
+        raise
+    except Exception:
+        db.rollback()
+        mark_usage_unknown(db, db.get(UsageEvent, event_id))
+        db.commit()
+        raise ProviderError("provider_error", "provider call failed")
+    settle_usage(db, db.get(UsageEvent, event_id), model, result.input_tokens, result.output_tokens)
     return result.text
 
 
@@ -381,6 +397,39 @@ def _export(db: Session, job: Job, store) -> dict:
     }
 
 
+def requeue_stale_jobs(db: Session, settings, now=None) -> int:
+    """Recover jobs left in ``processing`` by a dead worker.
+
+    A job whose lease expired is put back in the queue until max attempts is
+    reached, then marked failed. A worker that is still alive but slow can
+    still be duplicated if it exceeds the lease; keep the lease longer than
+    the slowest expected job.
+    """
+    now = now or utcnow()
+    cutoff = now - timedelta(seconds=settings.job_lease_seconds)
+    rows = (
+        db.execute(
+            select(Job)
+            .where(Job.status == "processing", Job.locked_at.is_not(None), Job.locked_at < cutoff)
+            .with_for_update(skip_locked=True)
+        )
+        .scalars()
+        .all()
+    )
+    for job in rows:
+        if job.attempts >= settings.max_job_attempts:
+            job.status = "failed"
+            job.error = "worker_lease_expired"
+            job.locked_at = None
+        else:
+            job.status = "queued"
+            job.locked_at = None
+        job.updated_at = now
+    if rows:
+        db.commit()
+    return len(rows)
+
+
 def run_next_job(app) -> bool:
     """Claim one queued job with FOR UPDATE SKIP LOCKED and process it."""
     settings = app.state.settings
@@ -388,6 +437,7 @@ def run_next_job(app) -> bool:
     store = app.state.store
     db: Session = app.state.session_factory()
     try:
+        requeue_stale_jobs(db, settings)
         job = db.execute(
             select(Job)
             .where(Job.status == "queued")
@@ -399,6 +449,7 @@ def run_next_job(app) -> bool:
             return False
         job.status = "processing"
         job.attempts += 1
+        job.locked_at = utcnow()
         job.updated_at = utcnow()
         db.commit()
         job_id = job.id
@@ -419,6 +470,7 @@ def run_next_job(app) -> bool:
             job.status = "succeeded"
             job.result = result
             job.error = None
+            job.locked_at = None
             job.updated_at = utcnow()
             db.commit()
         except ApiError as exc:
@@ -442,6 +494,7 @@ def _fail_job(app, job_id: str, code: str) -> None:
         if job is not None:
             job.status = "failed"
             job.error = code
+            job.locked_at = None
             job.updated_at = utcnow()
             db.commit()
     finally:

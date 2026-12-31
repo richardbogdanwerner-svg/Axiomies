@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import time
 import uuid
 
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .context_util import resolve_context
@@ -22,7 +24,7 @@ from .models import (
     User,
 )
 from .security import utcnow
-from .usage import reserve_usage, settle_usage
+from .usage import mark_usage_unknown, release_usage, reserve_usage, settle_usage
 
 router = APIRouter(prefix="/v1", tags=["chat"])
 
@@ -94,6 +96,36 @@ def message_out(db: Session, m: Message) -> dict:
         "created_at": m.created_at.isoformat(),
         "context": ctx,
     }
+
+
+def _assistant_for_request(db: Session, user_msg: Message) -> Message | None:
+    return (
+        db.query(Message)
+        .filter(
+            Message.conversation_id == user_msg.conversation_id,
+            Message.role == "assistant",
+            Message.created_at >= user_msg.created_at,
+        )
+        .order_by(Message.created_at.asc())
+        .first()
+    )
+
+
+def _replay_or_in_progress(db: Session, conv_id: str, existing: Message) -> StreamingResponse:
+    assistant = _assistant_for_request(db, existing)
+    if assistant is None:
+        raise ApiError(409, "request_in_progress", "This request is still being processed.")
+
+    def replay():
+        yield sse(
+            "start",
+            {"conversation_id": conv_id, "message_id": assistant.id, "model_key": assistant.model_key},
+        )
+        yield sse("delta", {"message_id": assistant.id, "text": assistant.content})
+        yield sse("usage", {"input_tokens": assistant.input_tokens, "output_tokens": assistant.output_tokens})
+        yield sse("complete", {"message_id": assistant.id, "status": assistant.status})
+
+    return StreamingResponse(replay(), media_type="text/event-stream")
 
 
 @router.get("/conversations")
@@ -233,26 +265,7 @@ def send_message(
             .one_or_none()
         )
         if existing is not None:
-            assistant = (
-                db.query(Message)
-                .filter(
-                    Message.conversation_id == existing.conversation_id,
-                    Message.role == "assistant",
-                    Message.created_at >= existing.created_at,
-                )
-                .order_by(Message.created_at.asc())
-                .first()
-            )
-            if assistant is None:
-                raise ApiError(409, "request_in_progress", "This request is still being processed.")
-
-            def replay():
-                yield sse("start", {"conversation_id": conv.id, "message_id": assistant.id, "model_key": assistant.model_key})
-                yield sse("delta", {"message_id": assistant.id, "text": assistant.content})
-                yield sse("usage", {"input_tokens": assistant.input_tokens, "output_tokens": assistant.output_tokens})
-                yield sse("complete", {"message_id": assistant.id, "status": assistant.status})
-
-            return StreamingResponse(replay(), media_type="text/event-stream")
+            return _replay_or_in_progress(db, conv.id, existing)
 
     history_rows = (
         db.query(Message)
@@ -273,6 +286,9 @@ def send_message(
             "context_over_budget",
             "Selected context is too large. Remove some context and try again.",
         )
+    # reserve_usage locks the global cap row, then the user's period row, and
+    # stays locked until the commit below. A competing request waits and then
+    # re-reads the committed reservation.
     usage = reserve_usage(db, user.id, "chat", settings, model, input_tokens, 512)
     usage_id = usage.id
 
@@ -286,31 +302,48 @@ def send_message(
         request_id=body.request_id,
     )
     db.add(user_msg)
-    db.flush()
-    for b in blocks:
-        db.add(
-            MessageContext(
-                message_id=user_msg.id,
-                kind=b["kind"],
-                ref_id=b["id"],
-                label=b["label"],
+    try:
+        db.flush()
+        for b in blocks:
+            db.add(
+                MessageContext(
+                    message_id=user_msg.id,
+                    kind=b["kind"],
+                    ref_id=b["id"],
+                    label=b["label"],
+                )
             )
+        if not conv.title:
+            conv.title = content[:60]
+        conv.model_key = model["key"]
+        conv.updated_at = utcnow()
+        user_msg_id = user_msg.id
+        db.commit()
+    except IntegrityError:
+        # Concurrent submission with the same request_id. The unique constraint
+        # (user_id, request_id) lets exactly one transaction insert the message.
+        db.rollback()
+        existing = (
+            db.query(Message)
+            .filter(Message.user_id == user.id, Message.request_id == body.request_id)
+            .one_or_none()
+            if body.request_id
+            else None
         )
-    if not conv.title:
-        conv.title = content[:60]
-    conv.model_key = model["key"]
-    conv.updated_at = utcnow()
-    user_msg_id = user_msg.id
+        if existing is None:
+            raise ApiError(409, "duplicate_request", "This request conflicts with another request.")
+        return _replay_or_in_progress(db, conv.id, existing)
+
     assistant_id = str(uuid.uuid4())
     locale = user.locale
-    db.commit()
-
     gateway = app.state.gateway
     session_factory = app.state.session_factory
+    timeout_seconds = settings.provider_timeout_seconds
 
     def event_stream():
         gen_db = session_factory()
         partial = ""
+        started = time.monotonic()
         try:
             gen_db.add(
                 Message(
@@ -328,6 +361,8 @@ def send_message(
             req = build_request(model, history, content, blocks, locale)
             try:
                 for chunk in gateway.stream(req):
+                    if timeout_seconds and time.monotonic() - started > timeout_seconds:
+                        raise ProviderError("provider_timeout", "provider stream exceeded the time limit")
                     partial += chunk
                     row = gen_db.get(Message, assistant_id)
                     row.content = partial
@@ -337,10 +372,31 @@ def send_message(
                 row = gen_db.get(Message, assistant_id)
                 row.content = partial
                 row.status = "incomplete" if partial else "error"
-                settle_usage(gen_db, gen_db.get(UsageEvent, usage_id), model, input_tokens, estimate_tokens(partial))
                 gen_db.commit()
-                code = "provider_unavailable" if exc.code in ("provider_unavailable", "provider_not_configured", "provider_rate_limited") else "provider_error"
+                # Unknown billing outcome is not treated as free. Only a missing
+                # adapter proves that no provider call was made.
+                if exc.code == "provider_not_configured":
+                    release_usage(gen_db, gen_db.get(UsageEvent, usage_id))
+                else:
+                    mark_usage_unknown(gen_db, gen_db.get(UsageEvent, usage_id))
+                gen_db.commit()
+                code = "provider_unavailable" if exc.code in (
+                    "provider_unavailable",
+                    "provider_not_configured",
+                    "provider_rate_limited",
+                    "provider_timeout",
+                ) else "provider_error"
                 yield sse("error", {"code": code, "message_key": "errors.ai_unavailable", "retryable": True})
+                return
+            except Exception:
+                gen_db.rollback()
+                row = gen_db.get(Message, assistant_id)
+                if row is not None:
+                    row.content = partial
+                    row.status = "incomplete" if partial else "error"
+                mark_usage_unknown(gen_db, gen_db.get(UsageEvent, usage_id))
+                gen_db.commit()
+                yield sse("error", {"code": "provider_error", "message_key": "errors.ai_unavailable", "retryable": True})
                 return
             output_tokens = estimate_tokens(partial)
             row = gen_db.get(Message, assistant_id)
@@ -357,13 +413,25 @@ def send_message(
             yield sse("usage", {"input_tokens": input_tokens, "output_tokens": output_tokens})
             yield sse("complete", {"message_id": assistant_id, "status": "complete"})
         except GeneratorExit:
-            row = gen_db.get(Message, assistant_id)
-            if row is not None and row.status == "incomplete":
-                row.content = partial
-                row.status = "incomplete"
-                settle_usage(gen_db, gen_db.get(UsageEvent, usage_id), model, input_tokens, estimate_tokens(partial))
+            # Client disconnect. The provider may have produced (and charged for)
+            # more than the partial text, so keep the authorized estimate.
+            try:
+                row = gen_db.get(Message, assistant_id)
+                if row is not None and row.status == "incomplete":
+                    row.content = partial
+                    mark_usage_unknown(gen_db, gen_db.get(UsageEvent, usage_id))
+                    gen_db.commit()
+            finally:
+                raise
+        except Exception:
+            # Unexpected failure while setting up the assistant message.
+            try:
+                gen_db.rollback()
+                mark_usage_unknown(gen_db, gen_db.get(UsageEvent, usage_id))
                 gen_db.commit()
-            raise
+            except Exception:
+                pass
+            yield sse("error", {"code": "provider_error", "message_key": "errors.ai_unavailable", "retryable": True})
         finally:
             gen_db.close()
 
