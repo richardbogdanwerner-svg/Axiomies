@@ -1,6 +1,3 @@
-import pytest
-
-
 def test_health_and_correlation_id(make_app):
     app, client, _, _ = make_app()
     r = client.get("/healthz")

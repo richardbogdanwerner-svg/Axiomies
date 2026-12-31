@@ -1,7 +1,5 @@
 import json
 
-from fastapi.testclient import TestClient
-
 from app.gateway import FakeAdapter
 
 

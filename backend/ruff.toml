@@ -1,0 +1,7 @@
+# Static analysis configuration for the AXIOMIES backend.
+target-version = "py312"
+line-length = 120
+
+[lint]
+# E4/E7/E9: syntax errors and import placement; F: pyflakes; I: import order.
+select = ["E4", "E7", "E9", "F", "I"]
