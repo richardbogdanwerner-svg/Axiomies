@@ -114,7 +114,7 @@ The Phase 1 system shape is intentionally simple. A single backend service hosts
         |         extracted text, exports, backups)
         |
         +-----> [managed secret store] (provider keys, DB creds,
-        |         signing keys, email secrets)
+                  signing keys, email secrets)
         |
         +-----> [transactional email provider] (auth emails,
                   resets, notices) -- provider not selected, OPEN-07
