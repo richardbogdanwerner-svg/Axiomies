@@ -5,6 +5,7 @@
 **Current branch:** `phase-1/architecture-foundation`  \
 **Branch head:** created from `main` at `89f0c66450c1a80619099637e8bf612da80d934b`; the initial package tip is `a956ee8dc5ae09ca07fa9dc69c91c1a347915870`, with documentation remediation commits after it  \
 **Repository baseline:** `richardbogdanwerner-svg/Axiomies`  \
+**Pull request:** PR #2, draft and open, base `main`, head `phase-1/architecture-foundation`: https://github.com/richardbogdanwerner-svg/Axiomies/pull/2  \
 **Merge status:** not merged; phase-1 branch exists, no Phase 1 code committed yet in this session beyond the documentation package
 
 ## 1. Purpose of this status file
@@ -90,6 +91,23 @@ A second review of the published package found and fixed these documentation def
 No architecture decision, contract behavior, security acceptance criterion, or open owner decision was changed by this remediation. The working-tree edit in `API_CONTRACT.md` that only added a stray heading was replaced by the full correction above and was never published as-is.
 
 Re-check after remediation (local and remote): all 12 files present and non-empty; all requirement IDs referenced in `docs/phase-1/` exist in `docs/phase-0/`; all `AC-S1` to `AC-S32` criteria are defined once and referenced; section 6 headings are unique and in order; `OPEN-03`, `OPEN-05`, and `OPEN-06` are not presented as approved; no provider, cloud resource, or credential is activated; no secrets found.
+
+Remote remediation commits before this status pass: `d627375` (status), `9999d0c` (engineering standards), `934138e` (overview), `710c8bf` (API contract), `668a38b` and `18279f6` (overview restoration).
+
+### 6.2 Independent review pass 2 — 2026-12-31
+
+A second review pass of the package, with automated cross-checks, found these additional documentation defects and fixed them on the same branch:
+
+- `API_CONTRACT.md`, sections 4.5, 6.5, 8.3, 8.4, 8.6, 11.3, and 12.1: the provider-notice acknowledgment did not name the endpoint that stores it; document preview and context did not name the routes; brief, practice, and plan generation did not say whether they return a job or an immediate result, while `BACKEND_ARCHITECTURE.md` lists all three as background jobs; export download had no route; and section 12.1 still deferred asynchronous behavior to an undefined contract choice. The contract now names `PATCH /v1/account/preferences`, `GET /v1/documents/{id}`, and `POST /v1/context/preview`, states that brief, practice, and plan generation return a job identifier polled through `GET /v1/jobs/{job_id}`, adds `GET /v1/account/export/{job_id}/download`, and lists the generation jobs explicitly.
+- `ENGINEERING_STANDARDS.md`, sections 2.2 and 2.3: removed two references to an undefined "directive" and pointed to `A-05` instead.
+
+Cross-checks run on the full package:
+
+- All 46 requirement IDs in `docs/phase-0/PRODUCT_REQUIREMENTS.md` are referenced in `docs/phase-1/`.
+- Every `AC-S1` to `AC-S32` criterion defined in `SECURITY_ARCHITECTURE.md` is referenced in `THREAT_MODEL.md`.
+- Every requirement, decision, and assumption ID used in `docs/phase-1/` exists in `docs/phase-0/`.
+- Section 6 headings are unique and in order; the generate, preview, export download, and provider-notice endpoints name their route.
+- No secret patterns found; no open owner decision is presented as approved.
 
 ## 7. What was deliberately not done
 
