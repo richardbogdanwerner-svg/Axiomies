@@ -11,7 +11,7 @@ def make_text_pdf(text: str = "Hello Axiomies") -> bytes:
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
         "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Contents 4 0 R "
         "/Resources << /Font << /F1 5 0 R >> >> >>",
-        f"<< /Length {len(('BT /F1 12 Tf 72 100 Td (' + text + ') Tj ET'))} >>\n"
+        f"<< /Length {len('BT /F1 12 Tf 72 100 Td (' + text + ') Tj ET')} >>\n"
         f"stream\nBT /F1 12 Tf 72 100 Td ({text}) Tj ET\nendstream",
         "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
     ]

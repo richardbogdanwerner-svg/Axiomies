@@ -7,11 +7,11 @@ def test_export_is_async_owned_and_complete(api):
     app, client, adapter, headers = api()
     # build data across features
     note = client.post("/v1/notes", headers=headers, json={"title": "Rumus", "body": "E = mc^2"}).json()
-    doc = client.post(
+    client.post(
         "/v1/documents",
         headers=headers,
         files={"file": ("materi.txt", b"materi belajar fisika", "text/plain")},
-    ).json()
+    )
     run_all_jobs(app)
     study_set = client.post("/v1/study-sets", headers=headers, json={"title": "Fisika"}).json()
     client.post(f"/v1/study-sets/{study_set['id']}/sources", headers=headers, json={"kind": "note", "ref_id": note["id"]})
