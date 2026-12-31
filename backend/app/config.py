@@ -39,6 +39,14 @@ class Settings:
     global_monthly_spend_cap_usd: float = _env_float(
         "AXIOMIES_GLOBAL_MONTHLY_SPEND_CAP_USD", 0.0
     )
+    # Seconds before an unsettled reservation becomes ``unknown`` (fail closed).
+    reservation_ttl_seconds: int = _env_int("AXIOMIES_RESERVATION_TTL_SECONDS", 300)
+    # Wall-clock limit checked between stream chunks. A real adapter must also
+    # set its own HTTP timeout; a blocked call cannot be interrupted here.
+    provider_timeout_seconds: int = _env_int("AXIOMIES_PROVIDER_TIMEOUT_SECONDS", 60)
+    # A job still ``processing`` after this lease is requeued or failed.
+    job_lease_seconds: int = _env_int("AXIOMIES_JOB_LEASE_SECONDS", 600)
+    max_job_attempts: int = _env_int("AXIOMIES_MAX_JOB_ATTEMPTS", 3)
     allowed_models: list[dict] = field(default_factory=_env_models)
     # OPEN-05 retention values approved by the owner on 2026-12-31.
     purge_after_days: int = 30
