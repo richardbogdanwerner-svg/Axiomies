@@ -191,7 +191,7 @@ Assumptions AS-01 to AS-06 from `MVP_SCOPE.md` are treated as unproven in this a
 ## 11. Critical design principles
 
 1. **Server is the authority.** Identity, authorization, entitlements, usage, spending, and limits are enforced on the server. The client is a view and an input device.
-2. **Provider keys stay server-side.** Android never holds provider keys. The gateway is the only server component that talks to provider APIs.
+2. **Provider keys stay server-side.** Android never holds provider API keys. The gateway is the only server component that talks to provider APIs.
 3. **User context is explicit and inspectable.** Content is sent to AI only when the user selects it, and only the selected content is sent.
 4. **Untrusted input is untrusted.** Uploaded files, extracted text, and selected context are treated as untrusted everywhere they flow.
 5. **Failure must be recoverable and honest.** Streaming replies, jobs, uploads, and retries have explicit states. Nothing fake is shown.
