@@ -148,14 +148,6 @@ These cover `DOC-01` to `DOC-05`.
 - Multipart upload with size and type limits from the server.
 - Type is verified from content, not only extension (`DOC-01`).
 - Supported types: PDF with a text layer, TXT, Markdown (`PD-06`, `DOC-01`).
-
-### 6.3 Get document
-
-- `GET /v1/documents/{id}`
-- Returns document metadata and processing status.
-- Ready shows extracted character count and a short text preview (`DOC-02`).
-- Failed states the reason and whether retry is possible (`DOC-02`).
-- Markdown rendering is a client UI capability, not a server document endpoint (`CHAT-02`).
 - Returns a document identifier and upload/processing status.
 
 ### 6.2 List documents
@@ -169,6 +161,7 @@ These cover `DOC-01` to `DOC-05`.
 - Returns document metadata and processing status.
 - Ready shows extracted character count and a short text preview (`DOC-02`).
 - Failed states the reason and whether retry is possible (`DOC-02`).
+- Markdown rendering is a client UI capability, not a server document endpoint (`CHAT-02`).
 
 ### 6.4 Delete document
 
