@@ -57,8 +57,8 @@ The exact folder names can be finalized in implementation. The principle is fixe
 
 ### 2.4 Branch protection
 
-- Branch protection on `main` is recommended for the owner to enable once Phase 0 merges.
-- Secret scanning and push protection are recommended once they are available.
+- Branch protection on `main` is recommended for the owner to enable on the repository.
+- Secret scanning and push protection are recommended for the owner to enable on the repository.
 
 ## 3. Commit conventions
 
