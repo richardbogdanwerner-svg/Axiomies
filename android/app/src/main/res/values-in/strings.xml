@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AXIOMIES</string>
+    <string name="tab_study">Belajar</string>
+    <string name="tab_chats">Obrolan</string>
+    <string name="tab_usage">Pemakaian</string>
+    <string name="tab_settings">Pengaturan</string>
+    <string name="study_title">Belajar</string>
+    <string name="study_empty">Belum ada set belajar. Buat satu dengan materi ujianmu untuk mulai.</string>
+    <string name="study_create">Set belajar baru</string>
+    <string name="chats_title">Obrolan</string>
+    <string name="chats_empty">Belum ada obrolan. Mulai obrolan dari set belajar agar materimu tetap terhubung.</string>
+    <string name="chats_new">Obrolan baru</string>
+    <string name="usage_title">Pemakaian</string>
+    <string name="usage_loading">Hubungkan akunmu untuk melihat pemakaian yang sebenarnya. Tidak ada angka tebakan.</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_loading">Hubungkan akunmu untuk mengubah bahasa, tema, ekspor, dan pengaturan akun.</string>
+</resources>

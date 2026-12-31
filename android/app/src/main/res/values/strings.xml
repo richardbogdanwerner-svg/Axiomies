@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AXIOMIES</string>
+    <string name="tab_study">Study</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_usage">Usage</string>
+    <string name="tab_settings">Settings</string>
+    <string name="study_title">Study</string>
+    <string name="study_empty">No study sets yet. Create one with your exam materials to start.</string>
+    <string name="study_create">New study set</string>
+    <string name="chats_title">Chats</string>
+    <string name="chats_empty">No conversations yet. Start a chat from a study set to keep your materials connected.</string>
+    <string name="chats_new">New chat</string>
+    <string name="usage_title">Usage</string>
+    <string name="usage_loading">Connect your account to see real usage. No guessed numbers are shown.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_loading">Connect your account to change language, theme, export, and account settings.</string>
+</resources>
