@@ -66,7 +66,7 @@ These constraints come from Phase 0 and are binding on the architecture. Any Pha
 | Privacy and security built into the architecture | `PRIV-01`, `PRIV-02`, `PRIV-03`, `PRIV-07`, and security requirements in Phase 0 |
 | No custom operating system | `PROJECT_CHARTER.md` |
 | No unnecessary microservices | `MVP_SCOPE.md` and this document |
-| No speculative infrastructure | this directive and `/AIUNSLOP` |
+| No speculative infrastructure | `ARCHITECTURE_DECISIONS.md` (`ADR-I3`, `ADR-I4`) and `/AIUNSLOP` |
 | No fake functionality | `PROJECT_CHARTER.md` and `/AIUNSLOP` |
 
 ## 5. Problems this architecture is meant to solve
@@ -114,7 +114,7 @@ The Phase 1 system shape is intentionally simple. A single backend service hosts
         |         extracted text, exports, backups)
         |
         +-----> [managed secret store] (provider keys, DB creds,
-                  signing keys, email secrets)
+        |         signing keys, email secrets)
         |
         +-----> [transactional email provider] (auth emails,
                   resets, notices) -- provider not selected, OPEN-07
@@ -150,7 +150,7 @@ Some questions affect the architecture but are not resolved in Phase 1. This pac
 
 ## 9. How this package is organized
 
-The ten required deliverables are:
+The twelve required deliverables are:
 
 1. `ARCHITECTURE_OVERVIEW.md`
 2. `ANDROID_ARCHITECTURE.md`
@@ -191,7 +191,7 @@ Assumptions AS-01 to AS-06 from `MVP_SCOPE.md` are treated as unproven in this a
 ## 11. Critical design principles
 
 1. **Server is the authority.** Identity, authorization, entitlements, usage, spending, and limits are enforced on the server. The client is a view and an input device.
-2. **Provider keys stay server-side.** Android never holds provider API keys. The gateway is the only server component that talks to provider APIs.
+2. **Provider keys stay server-side.** Android never holds provider keys. The gateway is the only server component that talks to provider APIs.
 3. **User context is explicit and inspectable.** Content is sent to AI only when the user selects it, and only the selected content is sent.
 4. **Untrusted input is untrusted.** Uploaded files, extracted text, and selected context are treated as untrusted everywhere they flow.
 5. **Failure must be recoverable and honest.** Streaming replies, jobs, uploads, and retries have explicit states. Nothing fake is shown.
@@ -200,7 +200,7 @@ Assumptions AS-01 to AS-06 from `MVP_SCOPE.md` are treated as unproven in this a
 
 ## 12. Initial verdict for architecture review
 
-**READS FOR ARCHITECTURE REVIEW**
+**READY FOR ARCHITECTURE REVIEW**
 
 This package is complete enough to be reviewed as a coherent Phase 1 architecture proposal. It is not yet approved. It is submitted for owner review with these open items:
 
