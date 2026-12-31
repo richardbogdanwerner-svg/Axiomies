@@ -1,9 +1,9 @@
 # AXIOMIES — Phase 1 Status
 
-**Last updated:** 2026-12-30  \
+**Last updated:** 2026-12-31  \
 **Current phase:** Phase 1 — architecture and engineering foundation, proposed for owner review  \
 **Current branch:** `phase-1/architecture-foundation`  \
-**Branch head:** created from `main` at `89f0c66450c1a80619099637e8bf612da80d934b`  \
+**Branch head:** created from `main` at `89f0c66450c1a80619099637e8bf612da80d934b`; the initial package tip is `a956ee8dc5ae09ca07fa9dc69c91c1a347915870`, with documentation remediation commits after it  \
 **Repository baseline:** `richardbogdanwerner-svg/Axiomies`  \
 **Merge status:** not merged; phase-1 branch exists, no Phase 1 code committed yet in this session beyond the documentation package
 
@@ -78,6 +78,18 @@ Before reporting this status, the package was checked for the following:
 - No provider keys, credentials, or secrets are included.
 
 A formal consistency script is planned as part of engineering standards; for this first package, the checks above were performed as document review and cross-file agreement checks. If any link, name, or decision boundary looks inconsistent, that is a defect to fix in the package, not a reason to publish the inconsistency.
+
+### 6.1 Remediation review — 2026-12-31
+
+A second review of the published package found and fixed these documentation defects on the same branch:
+
+- `API_CONTRACT.md`, section 6: the document endpoints were out of order, `6.3 Get document` appeared twice, and the upload return value was placed under a stray heading. The section now reads `6.1 Upload`, `6.2 List documents`, `6.3 Get document`, `6.4 Delete document`, `6.5 Document preview and context`, with the upload return value under `6.1`.
+- `ARCHITECTURE_OVERVIEW.md`: the deliverable count said "ten" while the list has twelve items; it now says "twelve". The misspelled review verdict now reads "READY FOR ARCHITECTURE REVIEW". The unsupported phrase "this directive" in the constraints table now points to `ADR-I3`, `ADR-I4`, and `/AIUNSLOP`.
+- `ENGINEERING_STANDARDS.md`, section 2.4: stale wording said branch protection was to be enabled "once Phase 0 merges" and that secret scanning was to be enabled "once they are available". Both are already available on the repository and are now stated as recommendations for the owner to enable.
+
+No architecture decision, contract behavior, security acceptance criterion, or open owner decision was changed by this remediation. The working-tree edit in `API_CONTRACT.md` that only added a stray heading was replaced by the full correction above and was never published as-is.
+
+Re-check after remediation (local and remote): all 12 files present and non-empty; all requirement IDs referenced in `docs/phase-1/` exist in `docs/phase-0/`; all `AC-S1` to `AC-S32` criteria are defined once and referenced; section 6 headings are unique and in order; `OPEN-03`, `OPEN-05`, and `OPEN-06` are not presented as approved; no provider, cloud resource, or credential is activated; no secrets found.
 
 ## 7. What was deliberately not done
 
