@@ -47,13 +47,13 @@ The exact folder names can be finalized in implementation. The principle is fixe
 
 - `main` is not modified directly in practice.
 - Changes reach `main` through reviewed pull requests.
-- This matches Phase 0 practice and the directive.
+- This matches Phase 0 practice and `A-05`.
 
 ### 2.3 Protected history
 
 - No force-push.
 - No history rewrite.
-- This matches `A-05` and the directive.
+- This matches `A-05`.
 
 ### 2.4 Branch protection
 
